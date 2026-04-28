@@ -11,12 +11,24 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.helloWorld = void 0;
 const helloWorld = (event) => __awaiter(void 0, void 0, void 0, function* () {
-    var _a;
     console.log('Received event:', JSON.stringify(event, null, 2));
-    console.log('name = ', event.name);
-    const name = (_a = event.name) !== null && _a !== void 0 ? _a : "World";
-    const greetings = 'Hello ' + name + '!';
+    const getName = () => {
+        var _a, _b;
+        if ((_a = event.pathParameters) === null || _a === void 0 ? void 0 : _a.name) {
+            return event.pathParameters.name;
+        }
+        if ((_b = event.queryStringParameters) === null || _b === void 0 ? void 0 : _b.name) {
+            return event.queryStringParameters.name;
+        }
+        return 'World';
+    };
+    const greetings = 'Hello ' + getName() + '!';
     console.log(greetings);
-    return greetings;
+    return {
+        "statusCode": 200,
+        "headers": { "content-type": "application/json" },
+        body: greetings,
+        "isBase64Encoded": false
+    };
 });
 exports.helloWorld = helloWorld;
